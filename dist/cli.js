@@ -7246,7 +7246,7 @@ function stringifyFrontmatter(content, data) {
   const yamlLines = [];
   for (const [key, value] of Object.entries(data)) {
     if (value === void 0 || value === null) continue;
-    const str2 = String(value).replace(/\n/g, " ").trim();
+    const str2 = (value instanceof Date ? value.toISOString().split("T")[0] : String(value)).replace(/\n/g, " ").trim();
     if (str2 === "" || /[:#{}[\],&*?|>!%@`']/.test(str2)) {
       yamlLines.push(`${key}: '${str2.replace(/'/g, "''")}'`);
     } else {

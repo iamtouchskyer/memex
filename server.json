@@ -6,15 +6,17 @@
     "url": "https://github.com/iamtouchskyer/memex",
     "source": "github"
   },
-  "version": "0.4.1",
+  "version": "0.4.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@touchskyer/memex",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "transport": {
         "type": "stdio",
-        "args": ["mcp"]
+        "args": [
+          "mcp"
+        ]
       },
       "environmentVariables": [
         {
