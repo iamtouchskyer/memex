@@ -19,6 +19,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -54,7 +56,7 @@ jobs:
       - name: Commit and tag
         run: |
           VERSION=${{ steps.bump.outputs.version }}
-          git add dist package.json server.json .claude-plugin/plugin.json AGENTS.md CLAUDE.md GEMINI.md .cursorrules .windsurfrules
+          git add dist package.json package-lock.json server.json .claude-plugin/plugin.json AGENTS.md CLAUDE.md GEMINI.md .cursorrules .windsurfrules
           git commit -m "release: v${VERSION}"
           git tag "v${VERSION}"
           git push origin main --tags
@@ -87,3 +89,9 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  mcp-registry:
+    needs: release
+    uses: ./.github/workflows/mcp-registry.yml
+    with:
+      tag: v${{ needs.release.outputs.version }}
