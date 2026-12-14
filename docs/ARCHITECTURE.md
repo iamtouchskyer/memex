@@ -272,7 +272,7 @@ npm run postbuild  # copies serve-ui.html, share-card assets, syncs AGENTS.md â†
 | `gray-matter` | YAML frontmatter parsing |
 | `zod` | Schema validation (MCP tool inputs) |
 
-**Optional**: `node-llama-cpp` (local embeddings)
+**Optional peer**: Install `node-llama-cpp` alongside Memex to use local GGUF embeddings.
 
 ### Test
 

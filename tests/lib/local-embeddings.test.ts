@@ -9,7 +9,6 @@ import {
 
 describe("isNodeLlamaCppAvailable", () => {
   it("returns true when node-llama-cpp is installed", async () => {
-    // node-llama-cpp is installed as an optional dep in this project
     const available = await isNodeLlamaCppAvailable();
     expect(available).toBe(true);
   });

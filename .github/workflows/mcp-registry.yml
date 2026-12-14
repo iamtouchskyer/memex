@@ -1,0 +1,60 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag, such as v0.4.3
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Verify release manifest
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          jq -en --arg tag "$RELEASE_TAG" \
+            --slurpfile pkg package.json --slurpfile server server.json '
+            ($pkg[0]) as $package | ($server[0]) as $manifest |
+            $tag == ("v" + $package.version) and
+            $manifest.name == $package.mcpName and
+            $manifest.version == $package.version and
+            any($manifest.packages[]; .registryType == "npm" and
+              .identifier == $package.name and .version == $package.version and
+              .transport.type == "stdio" and
+              .packageArguments == [{type: "positional", value: "mcp"}])'
+
+      - name: Install MCP publisher
+        run: |
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://github.com/modelcontextprotocol/registry/releases/download/v1.8.30/mcp-publisher_linux_amd64.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' 'a0d546ee7d174b8c47465be5053df11992faf805cc13fb76720cb5c7b446247f' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+
+      - name: Wait for the public npm package
+        run: '"$RUNNER_TEMP/mcp-publisher" wait-for-npm --timeout 15m server.json'
+
+      - name: Publish to MCP Registry
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish --skip-existing server.json

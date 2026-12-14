@@ -35,7 +35,7 @@ Explore your knowledge network with an interactive force-directed graph:
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 20+
 - VS Code 1.100+
 
 ## Quick Start
