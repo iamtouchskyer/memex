@@ -5,7 +5,7 @@
   "description": "Zettelkasten-based agent memory system with bidirectional links",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "bin": {
     "memex": "dist/cli.js"
@@ -48,20 +48,26 @@
     "url": "https://github.com/iamtouchskyer/memex.git"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "commander": "^14.0.3",
     "gray-matter": "^4.0.3",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
     "esbuild": "^0.27.7",
     "happy-dom": "^20.8.4",
     "marked": "^17.0.5",
+    "node-llama-cpp": "^3.22.4",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"
   },
-  "optionalDependencies": {
-    "node-llama-cpp": "^3.18.1"
+  "peerDependencies": {
+    "node-llama-cpp": "^3.22.4"
+  },
+  "peerDependenciesMeta": {
+    "node-llama-cpp": {
+      "optional": true
+    }
   }
 }

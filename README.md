@@ -33,9 +33,9 @@ All platforms share the same `~/.memex/cards/` directory. A card written in Clau
 ### Prerequisites
 
 - **VS Code / Copilot**: No prerequisites — the extension bundles everything
-- **Claude Code**: No prerequisites — the plugin handles everything
-- **Pi**: Requires [Node.js 18+](https://nodejs.org/) and `npm install -g @touchskyer/memex`
-- **All other platforms** (Cursor, Codex, Windsurf, etc.): Requires [Node.js 18+](https://nodejs.org/)
+- **Claude Code**: Requires [Node.js 20+](https://nodejs.org/) for the plugin hooks
+- **Pi**: Requires [Node.js 20+](https://nodejs.org/) and `npm install -g @touchskyer/memex`
+- **All other platforms** (Cursor, Codex, Windsurf, etc.): Requires [Node.js 20+](https://nodejs.org/)
 
 ### Install
 
@@ -154,6 +154,10 @@ Optional settings go in `~/.memex/.memexrc` (JSON):
 | `searchDirs` | string[] | — | Extra directories to search with `--all` (in addition to the built-in `cards/` store) |
 | `experimental.agenticMemory` | boolean | `false` | Enable A-MEM-inspired agentic memory workflow (see below) |
 
+#### Local embeddings
+
+For a global CLI install with the local GGUF backend, run `npm install -g @touchskyer/memex node-llama-cpp`.
+
 #### Experimental: Agentic Memory
 
 When `experimental.agenticMemory` is `true`, agents gain access to a structured memory skill that guides them through: observe → draft atomic card → enrich metadata → retrieve candidates → decide (create/update/skip) → preview → write → verify.
@@ -189,9 +193,9 @@ AI 编程 agent 的持久记忆系统。让你的 agent 跨会话记住学到的
 ### 前置要求
 
 - **VS Code / Copilot**：无需额外安装——扩展内置了所有依赖
-- **Claude Code**：无需额外安装——plugin 自动处理
-- **Pi**：需要 [Node.js 18+](https://nodejs.org/) 和 `npm install -g @touchskyer/memex`
-- **其他平台**（Cursor、Codex、Windsurf 等）：需要 [Node.js 18+](https://nodejs.org/)
+- **Claude Code**：插件 hooks 需要 [Node.js 20+](https://nodejs.org/)
+- **Pi**：需要 [Node.js 20+](https://nodejs.org/) 和 `npm install -g @touchskyer/memex`
+- **其他平台**（Cursor、Codex、Windsurf 等）：需要 [Node.js 20+](https://nodejs.org/)
 
 ### 安装
 
@@ -238,9 +242,9 @@ AIコーディングエージェントのための永続メモリシステム。
 ### 前提条件
 
 - **VS Code / Copilot**：前提条件なし——拡張機能がすべてをバンドル
-- **Claude Code**：前提条件なし——プラグインがすべてを処理
-- **Pi**：[Node.js 18+](https://nodejs.org/) と `npm install -g @touchskyer/memex` が必要
-- **その他のプラットフォーム**（Cursor、Codex、Windsurf等）：[Node.js 18+](https://nodejs.org/) が必要
+- **Claude Code**：プラグインのフックには [Node.js 20+](https://nodejs.org/) が必要
+- **Pi**：[Node.js 20+](https://nodejs.org/) と `npm install -g @touchskyer/memex` が必要
+- **その他のプラットフォーム**（Cursor、Codex、Windsurf等）：[Node.js 20+](https://nodejs.org/) が必要
 
 ### インストール
 
@@ -295,9 +299,9 @@ AI 코딩 에이전트를 위한 영구 메모리 시스템. 에이전트가 세
 ### 전제 조건
 
 - **VS Code / Copilot**: 전제 조건 없음 — 확장 프로그램에 모든 것이 포함
-- **Claude Code**: 전제 조건 없음 — 플러그인이 모든 것을 처리
-- **Pi**: [Node.js 18+](https://nodejs.org/) 및 `npm install -g @touchskyer/memex` 필요
-- **기타 플랫폼** (Cursor, Codex, Windsurf 등): [Node.js 18+](https://nodejs.org/) 필요
+- **Claude Code**: 플러그인 훅에는 [Node.js 20+](https://nodejs.org/) 필요
+- **Pi**: [Node.js 20+](https://nodejs.org/) 및 `npm install -g @touchskyer/memex` 필요
+- **기타 플랫폼** (Cursor, Codex, Windsurf 등): [Node.js 20+](https://nodejs.org/) 필요
 
 ### 설치
 
@@ -352,9 +356,9 @@ Todas las plataformas comparten el mismo directorio `~/.memex/cards/`. Una tarje
 ### Requisitos previos
 
 - **VS Code / Copilot**: Sin requisitos previos — la extensión incluye todo
-- **Claude Code**: Sin requisitos previos — el plugin se encarga de todo
-- **Pi**: Requiere [Node.js 18+](https://nodejs.org/) y `npm install -g @touchskyer/memex`
-- **Otras plataformas** (Cursor, Codex, Windsurf, etc.): Requiere [Node.js 18+](https://nodejs.org/)
+- **Claude Code**: Los hooks del plugin requieren [Node.js 20+](https://nodejs.org/)
+- **Pi**: Requiere [Node.js 20+](https://nodejs.org/) y `npm install -g @touchskyer/memex`
+- **Otras plataformas** (Cursor, Codex, Windsurf, etc.): Requiere [Node.js 20+](https://nodejs.org/)
 
 ### Instalación
 
