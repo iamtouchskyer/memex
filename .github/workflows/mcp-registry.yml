@@ -38,7 +38,9 @@ jobs:
             $manifest.name == $package.mcpName and
             $manifest.version == $package.version and
             any($manifest.packages[]; .registryType == "npm" and
-              .identifier == $package.name and .version == $package.version)'
+              .identifier == $package.name and .version == $package.version and
+              .transport.type == "stdio" and
+              .packageArguments == [{type: "positional", value: "mcp"}])'
 
       - name: Install MCP publisher
         run: |

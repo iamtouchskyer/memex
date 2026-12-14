@@ -13,11 +13,14 @@
       "identifier": "@touchskyer/memex",
       "version": "0.4.2",
       "transport": {
-        "type": "stdio",
-        "args": [
-          "mcp"
-        ]
+        "type": "stdio"
       },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
       "environmentVariables": [
         {
           "description": "Custom data directory for memex cards (default: ~/.memex)",
